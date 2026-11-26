@@ -1,0 +1,18 @@
+# Xcode & Swift
+.build/
+.swiftpm/
+.derived*
+DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcuserdata
+*.xcresult
+
+# Secrets & local configuration (NEVER commit API keys!)
+**/LocalSecrets.plist
+**/.env
+**/.env.*
+*.textClipping
+
+# macOS
+.DS_Store

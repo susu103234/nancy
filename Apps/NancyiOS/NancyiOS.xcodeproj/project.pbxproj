@@ -1,0 +1,619 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00534DE6B98AC72F73BEB9AE /* NancyTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = D73EE3976CFDBC9A8E50E3C2 /* NancyTypography.swift */; };
+		07FF243E987FB7107292CAA4 /* NancyLocalPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29EE5CDEE4DB9EB9AC8DBC0 /* NancyLocalPersistence.swift */; };
+		0EDA7413ED8D45EC4F98B23C /* SettingsDrawerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F95C8BAB64E3C745E156D140 /* SettingsDrawerView.swift */; };
+		22AE7A2D6C58F96EA17AAC15 /* KeychainSecretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70B517B664DB1F5B75AE0372 /* KeychainSecretStore.swift */; };
+		34CE8E0BA6538FFC146492AB /* HealthKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1696CCD18E8AB6793AA62DE /* HealthKitService.swift */; };
+		353091D2F7F4135586BFC899 /* NancyColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD07D56ADE84874F69B28BBE /* NancyColor.swift */; };
+		369C8F642E48D308E7EA784A /* LocalNotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33D989C99EC44A9C57EA11A0 /* LocalNotificationService.swift */; };
+		36F513FA65175E3D058C075E /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ECFAFD2FF76964FCB067AC3 /* PlanView.swift */; };
+		43D5891E16E8FCB9352C1D17 /* NancyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1890F0D7D95C8EDBEA94BBAE /* NancyApp.swift */; };
+		4E98E1B2E2F46C881455D8B2 /* NancyCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5415157B871E76F154157A70 /* NancyCore */; };
+		6A8EB9BD4F32BBCCAB64D20E /* NancyCore in Frameworks */ = {isa = PBXBuildFile; productRef = E89503B0D02BF28677DA453A /* NancyCore */; };
+		744FD574D243142B09C15EE3 /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148BEC250D3C276D3387D94D /* OnboardingFlowView.swift */; };
+		8CDD22BB049708889A81FAC4 /* EventKitCalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46E2CB3563FDF30AB20CA7BA /* EventKitCalendarService.swift */; };
+		923DC3E6FC28027DBB18F4BF /* GlassSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ED2F94052A842147C5C2204 /* GlassSurface.swift */; };
+		9B5275980F16683346551B8C /* NancyiOSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7BDD08D3D099E092914AC68 /* NancyiOSTests.swift */; };
+		B292F827CC8AD1E792EE5A8A /* NancyAppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9585EBF36405FB03001E20E /* NancyAppStore.swift */; };
+		B454ACB6A9051FE333242004 /* OpenMeteoWeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8FB5D1194C1FD8D20C68F34 /* OpenMeteoWeatherService.swift */; };
+		B968D89FE271CD96B82BB4E6 /* NancyAccessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F026975F4A498C3C1C9BDED /* NancyAccessibility.swift */; };
+		BC97EB87D65C661EBC355131 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 180B124B75E25AA56112CD3E /* Assets.xcassets */; };
+		CECEDE133C720967FB674F9B /* PresenceOrb.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21076E0607C9F83F712B3A6 /* PresenceOrb.swift */; };
+		DB111B0A0D3501AB23E7D623 /* AmbientBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC460526A4CD966A592A3C1D /* AmbientBackdrop.swift */; };
+		E0516A2FEAB34EE7168FC8AD /* NancyTextReveal.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC5A5F94FBF8A1932B0B19CC /* NancyTextReveal.swift */; };
+		E5A7D78BDC0A5F6E489C7EF5 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A47F8F971C3D50AAC91731 /* TodayView.swift */; };
+		E83DE0CC6D5E31F2640AF507 /* AppRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91457C71C21D62170F2E8109 /* AppRootView.swift */; };
+		E8D1B4B6E066ADEA8CCA5AC8 /* NancyMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3CE375B705B0D04C7B9E614 /* NancyMotion.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AF7FD0288E7BA6B1087E7C58 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 532CCF8BEC0CD7BD18BDCC6E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5C1AB485927177C5B3117F64;
+			remoteInfo = NancyiOS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		148BEC250D3C276D3387D94D /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
+		180B124B75E25AA56112CD3E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1890F0D7D95C8EDBEA94BBAE /* NancyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyApp.swift; sourceTree = "<group>"; };
+		2ED2F94052A842147C5C2204 /* GlassSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassSurface.swift; sourceTree = "<group>"; };
+		33D989C99EC44A9C57EA11A0 /* LocalNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNotificationService.swift; sourceTree = "<group>"; };
+		36CD84AB5867A39D1EBCE432 /* NancyiOSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NancyiOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		46E2CB3563FDF30AB20CA7BA /* EventKitCalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventKitCalendarService.swift; sourceTree = "<group>"; };
+		70B517B664DB1F5B75AE0372 /* KeychainSecretStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainSecretStore.swift; sourceTree = "<group>"; };
+		7E80D3F6F7F9235DDBF88805 /* NancyiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NancyiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7ECFAFD2FF76964FCB067AC3 /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
+		91457C71C21D62170F2E8109 /* AppRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRootView.swift; sourceTree = "<group>"; };
+		9F026975F4A498C3C1C9BDED /* NancyAccessibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyAccessibility.swift; sourceTree = "<group>"; };
+		A1696CCD18E8AB6793AA62DE /* HealthKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitService.swift; sourceTree = "<group>"; };
+		A29EE5CDEE4DB9EB9AC8DBC0 /* NancyLocalPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyLocalPersistence.swift; sourceTree = "<group>"; };
+		A8FB5D1194C1FD8D20C68F34 /* OpenMeteoWeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenMeteoWeatherService.swift; sourceTree = "<group>"; };
+		B7A47F8F971C3D50AAC91731 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		B7BDD08D3D099E092914AC68 /* NancyiOSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyiOSTests.swift; sourceTree = "<group>"; };
+		BD07D56ADE84874F69B28BBE /* NancyColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyColor.swift; sourceTree = "<group>"; };
+		C03AB92ED0097B1BE7399DB0 /* NancyCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NancyCore; path = ../../Packages/NancyCore; sourceTree = SOURCE_ROOT; };
+		CC5A5F94FBF8A1932B0B19CC /* NancyTextReveal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyTextReveal.swift; sourceTree = "<group>"; };
+		D73EE3976CFDBC9A8E50E3C2 /* NancyTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyTypography.swift; sourceTree = "<group>"; };
+		E9585EBF36405FB03001E20E /* NancyAppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyAppStore.swift; sourceTree = "<group>"; };
+		F21076E0607C9F83F712B3A6 /* PresenceOrb.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresenceOrb.swift; sourceTree = "<group>"; };
+		F3CE375B705B0D04C7B9E614 /* NancyMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyMotion.swift; sourceTree = "<group>"; };
+		F95C8BAB64E3C745E156D140 /* SettingsDrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsDrawerView.swift; sourceTree = "<group>"; };
+		FC460526A4CD966A592A3C1D /* AmbientBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientBackdrop.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		39811B475CE23CD59795EB39 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A8EB9BD4F32BBCCAB64D20E /* NancyCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		72A9E987A04B7CD25D48F489 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E98E1B2E2F46C881455D8B2 /* NancyCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		12772EF41ABCA4C3C1933A4F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				180B124B75E25AA56112CD3E /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		27464140F22682FE2A2789B1 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				F95C8BAB64E3C745E156D140 /* SettingsDrawerView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		27CECCC942481F2B62DD0D34 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				FC460526A4CD966A592A3C1D /* AmbientBackdrop.swift */,
+				2ED2F94052A842147C5C2204 /* GlassSurface.swift */,
+				9F026975F4A498C3C1C9BDED /* NancyAccessibility.swift */,
+				BD07D56ADE84874F69B28BBE /* NancyColor.swift */,
+				F3CE375B705B0D04C7B9E614 /* NancyMotion.swift */,
+				CC5A5F94FBF8A1932B0B19CC /* NancyTextReveal.swift */,
+				D73EE3976CFDBC9A8E50E3C2 /* NancyTypography.swift */,
+				F21076E0607C9F83F712B3A6 /* PresenceOrb.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		4871971A31553E576CE2F869 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				9BE76A130B5A6827A9FB1F84 /* Onboarding */,
+				89B391FAE6B063571EE7DF11 /* Plan */,
+				27464140F22682FE2A2789B1 /* Settings */,
+				C3FCAAE42C10BDDF22835B65 /* Today */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		65FEF45E954E6D1CDE0F52AD = {
+			isa = PBXGroup;
+			children = (
+				94034E6E00E2F83FBBADC97D /* App */,
+				27CECCC942481F2B62DD0D34 /* DesignSystem */,
+				4871971A31553E576CE2F869 /* Features */,
+				86D30E1812380FB469B37BD5 /* NancyiOSTests */,
+				F74BDF2BE9F9388CA5EA9EAC /* Packages */,
+				12772EF41ABCA4C3C1933A4F /* Resources */,
+				BAE3B509D0CCA3219A748046 /* Services */,
+				8FFAA2EB8318CC4BDC0DA0B9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		86D30E1812380FB469B37BD5 /* NancyiOSTests */ = {
+			isa = PBXGroup;
+			children = (
+				B7BDD08D3D099E092914AC68 /* NancyiOSTests.swift */,
+			);
+			name = NancyiOSTests;
+			path = ../NancyiOSTests;
+			sourceTree = "<group>";
+		};
+		89B391FAE6B063571EE7DF11 /* Plan */ = {
+			isa = PBXGroup;
+			children = (
+				7ECFAFD2FF76964FCB067AC3 /* PlanView.swift */,
+			);
+			path = Plan;
+			sourceTree = "<group>";
+		};
+		8FFAA2EB8318CC4BDC0DA0B9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7E80D3F6F7F9235DDBF88805 /* NancyiOS.app */,
+				36CD84AB5867A39D1EBCE432 /* NancyiOSTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		94034E6E00E2F83FBBADC97D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				91457C71C21D62170F2E8109 /* AppRootView.swift */,
+				1890F0D7D95C8EDBEA94BBAE /* NancyApp.swift */,
+				E9585EBF36405FB03001E20E /* NancyAppStore.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		9BE76A130B5A6827A9FB1F84 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				148BEC250D3C276D3387D94D /* OnboardingFlowView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		BAE3B509D0CCA3219A748046 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				46E2CB3563FDF30AB20CA7BA /* EventKitCalendarService.swift */,
+				A1696CCD18E8AB6793AA62DE /* HealthKitService.swift */,
+				70B517B664DB1F5B75AE0372 /* KeychainSecretStore.swift */,
+				33D989C99EC44A9C57EA11A0 /* LocalNotificationService.swift */,
+				A29EE5CDEE4DB9EB9AC8DBC0 /* NancyLocalPersistence.swift */,
+				A8FB5D1194C1FD8D20C68F34 /* OpenMeteoWeatherService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		C3FCAAE42C10BDDF22835B65 /* Today */ = {
+			isa = PBXGroup;
+			children = (
+				B7A47F8F971C3D50AAC91731 /* TodayView.swift */,
+			);
+			path = Today;
+			sourceTree = "<group>";
+		};
+		F74BDF2BE9F9388CA5EA9EAC /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				C03AB92ED0097B1BE7399DB0 /* NancyCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		273A5D12706517F954EF3869 /* NancyiOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A015E248FC633B787976BCE2 /* Build configuration list for PBXNativeTarget "NancyiOSTests" */;
+			buildPhases = (
+				60430F6D73E3A8DA507CC58C /* Sources */,
+				72A9E987A04B7CD25D48F489 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				20168E4C91ED997C7D4F84FC /* PBXTargetDependency */,
+			);
+			name = NancyiOSTests;
+			packageProductDependencies = (
+				5415157B871E76F154157A70 /* NancyCore */,
+			);
+			productName = NancyiOSTests;
+			productReference = 36CD84AB5867A39D1EBCE432 /* NancyiOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		5C1AB485927177C5B3117F64 /* NancyiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A4975CB6FE86DAA762553E4 /* Build configuration list for PBXNativeTarget "NancyiOS" */;
+			buildPhases = (
+				DBCC7BD4AE56CB886150E62C /* Sources */,
+				C810BE4B8E354EA2C35AA4A4 /* Resources */,
+				39811B475CE23CD59795EB39 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NancyiOS;
+			packageProductDependencies = (
+				E89503B0D02BF28677DA453A /* NancyCore */,
+			);
+			productName = NancyiOS;
+			productReference = 7E80D3F6F7F9235DDBF88805 /* NancyiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		532CCF8BEC0CD7BD18BDCC6E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					5C1AB485927177C5B3117F64 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 922F5682A519B0B4D6B9D976 /* Build configuration list for PBXProject "NancyiOS" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 65FEF45E954E6D1CDE0F52AD;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				84FF1DCD71B539F12D9D30EA /* XCLocalSwiftPackageReference "../../Packages/NancyCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8FFAA2EB8318CC4BDC0DA0B9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5C1AB485927177C5B3117F64 /* NancyiOS */,
+				273A5D12706517F954EF3869 /* NancyiOSTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C810BE4B8E354EA2C35AA4A4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC97EB87D65C661EBC355131 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		60430F6D73E3A8DA507CC58C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B5275980F16683346551B8C /* NancyiOSTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBCC7BD4AE56CB886150E62C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB111B0A0D3501AB23E7D623 /* AmbientBackdrop.swift in Sources */,
+				E83DE0CC6D5E31F2640AF507 /* AppRootView.swift in Sources */,
+				8CDD22BB049708889A81FAC4 /* EventKitCalendarService.swift in Sources */,
+				923DC3E6FC28027DBB18F4BF /* GlassSurface.swift in Sources */,
+				34CE8E0BA6538FFC146492AB /* HealthKitService.swift in Sources */,
+				22AE7A2D6C58F96EA17AAC15 /* KeychainSecretStore.swift in Sources */,
+				369C8F642E48D308E7EA784A /* LocalNotificationService.swift in Sources */,
+				B968D89FE271CD96B82BB4E6 /* NancyAccessibility.swift in Sources */,
+				43D5891E16E8FCB9352C1D17 /* NancyApp.swift in Sources */,
+				B292F827CC8AD1E792EE5A8A /* NancyAppStore.swift in Sources */,
+				353091D2F7F4135586BFC899 /* NancyColor.swift in Sources */,
+				07FF243E987FB7107292CAA4 /* NancyLocalPersistence.swift in Sources */,
+				E8D1B4B6E066ADEA8CCA5AC8 /* NancyMotion.swift in Sources */,
+				E0516A2FEAB34EE7168FC8AD /* NancyTextReveal.swift in Sources */,
+				00534DE6B98AC72F73BEB9AE /* NancyTypography.swift in Sources */,
+				744FD574D243142B09C15EE3 /* OnboardingFlowView.swift in Sources */,
+				B454ACB6A9051FE333242004 /* OpenMeteoWeatherService.swift in Sources */,
+				36F513FA65175E3D058C075E /* PlanView.swift in Sources */,
+				CECEDE133C720967FB674F9B /* PresenceOrb.swift in Sources */,
+				0EDA7413ED8D45EC4F98B23C /* SettingsDrawerView.swift in Sources */,
+				E5A7D78BDC0A5F6E489C7EF5 /* TodayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		20168E4C91ED997C7D4F84FC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5C1AB485927177C5B3117F64 /* NancyiOS */;
+			targetProxy = AF7FD0288E7BA6B1087E7C58 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3C1C3A7E07753D443ACBB3E3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/NancyiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ai.nancy.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4002FC3CBD8F160D1C988404 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A6055233C3D80ADF6F40DD5B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B4E826E5448BAA56A7871665 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/NancyiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ai.nancy.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E4360FB9608B11B8F70A52DB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ai.nancy.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NancyiOS.app/NancyiOS";
+			};
+			name = Release;
+		};
+		F558538D7E5AD84B85EED7DD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ai.nancy.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NancyiOS.app/NancyiOS";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7A4975CB6FE86DAA762553E4 /* Build configuration list for PBXNativeTarget "NancyiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3C1C3A7E07753D443ACBB3E3 /* Debug */,
+				B4E826E5448BAA56A7871665 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		922F5682A519B0B4D6B9D976 /* Build configuration list for PBXProject "NancyiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6055233C3D80ADF6F40DD5B /* Debug */,
+				4002FC3CBD8F160D1C988404 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A015E248FC633B787976BCE2 /* Build configuration list for PBXNativeTarget "NancyiOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F558538D7E5AD84B85EED7DD /* Debug */,
+				E4360FB9608B11B8F70A52DB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		84FF1DCD71B539F12D9D30EA /* XCLocalSwiftPackageReference "../../Packages/NancyCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/NancyCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5415157B871E76F154157A70 /* NancyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NancyCore;
+		};
+		E89503B0D02BF28677DA453A /* NancyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NancyCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 532CCF8BEC0CD7BD18BDCC6E /* Project object */;
+}

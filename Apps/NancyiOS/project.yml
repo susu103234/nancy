@@ -1,0 +1,82 @@
+name: NancyiOS
+
+options:
+  bundleIdPrefix: ai.nancy
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: zh-Hans
+  xcodeVersion: "26.0"
+  generateEmptyDirectories: true
+
+packages:
+  NancyCore:
+    path: ../../Packages/NancyCore
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+    Release:
+      SWIFT_COMPILATION_MODE: wholemodule
+
+targets:
+  NancyiOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: DesignSystem
+      - path: Services
+      - path: Features
+      - path: Resources/Assets.xcassets
+        buildPhase: resources
+    dependencies:
+      - package: NancyCore
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Nancy
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSupportsIndirectInputEvents: true
+        NSCalendarsFullAccessUsageDescription: Nancy 只读取今天的日程边界，任何日程写入都会先征求你的确认并支持一键撤销。
+        NSHealthShareUsageDescription: Nancy 读取昨晚的睡眠时长与本周运动记录，用来温柔调节今天的节奏并自动核销健身进度。
+        NSLocationWhenInUseUsageDescription: Nancy 仅在你需要时读取当前城市坐标，用来获取当地实时天气与降雨提醒。
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.nancy.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        ENABLE_PREVIEWS: YES
+        CODE_SIGN_ENTITLEMENTS: Resources/NancyiOS.entitlements
+    scheme:
+      testTargets:
+        - NancyiOSTests
+      gatherCoverageData: true
+
+  NancyiOSTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ../NancyiOSTests
+    dependencies:
+      - target: NancyiOS
+      - package: NancyCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.nancy.ios.tests
+        GENERATE_INFOPLIST_FILE: YES
