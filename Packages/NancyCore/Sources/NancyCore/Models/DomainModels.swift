@@ -79,22 +79,100 @@ public struct CommitmentItem: Codable, Equatable, Sendable, Identifiable {
     }
 }
 
+public enum NancyPersonality: String, Codable, CaseIterable, Sendable, Identifiable {
+    case calm
+    case gentleWit
+    case direct
+
+    public var id: String { rawValue }
+
+    public var displayTitle: String {
+        switch self {
+        case .calm: "沉稳克制"
+        case .gentleWit: "温柔轻幽默"
+        case .direct: "干脆利落"
+        }
+    }
+
+    public var sampleQuote: String {
+        switch self {
+        case .calm:
+            "昨晚睡得不太够，今天先把产品推进 45 分钟，健身放到明天更稳妥。"
+        case .gentleWit:
+            "累了就是累了，愧疚又不能替你举铁——今晚换成 20 分钟散步也算照顾身体。"
+        case .direct:
+            "睡眠 5h48，建议今天只保留 10:00 产品专注块，取消高强度训练。"
+        }
+    }
+
+    public var promptInstruction: String {
+        switch self {
+        case .calm:
+            "语气沉稳克制、温和有分寸，少开玩笑，给出清晰踏实的安排建议。"
+        case .gentleWit:
+            "语气像靠谱又机灵的老友，温柔中带一点恰到好处的轻幽默，帮用户卸下心理负担。"
+        case .direct:
+            "语气极简干脆、直给结论与可执行时间建议，不绕弯、不寒暄。"
+        }
+    }
+}
+
+public enum NancyAttentionLevel: String, Codable, CaseIterable, Sendable, Identifiable {
+    case quiet
+    case balanced
+    case timely
+
+    public var id: String { rawValue }
+
+    public var displayTitle: String {
+        switch self {
+        case .quiet: "安静"
+        case .balanced: "平衡"
+        case .timely: "及时"
+        }
+    }
+
+    public var description: String {
+        switch self {
+        case .quiet: "只在关键冲突或你主动开口时建议"
+        case .balanced: "每天给出 1 个最顺手的节奏推进与必要提醒"
+        case .timely: "主动帮你卡住空档、提前提醒出发与收尾"
+        }
+    }
+}
+
 public struct UserProfile: Codable, Equatable, Sendable {
     public var name: String
     public var goals: [GoalItem]
     public var commitments: [CommitmentItem]
+    public var personality: NancyPersonality
+    public var attentionLevel: NancyAttentionLevel
     public var onboardingCompletedAt: Date?
 
     public init(
         name: String = "",
         goals: [GoalItem] = [],
         commitments: [CommitmentItem] = [],
+        personality: NancyPersonality = .gentleWit,
+        attentionLevel: NancyAttentionLevel = .balanced,
         onboardingCompletedAt: Date? = nil
     ) {
         self.name = name
         self.goals = goals
         self.commitments = commitments
+        self.personality = personality
+        self.attentionLevel = attentionLevel
         self.onboardingCompletedAt = onboardingCompletedAt
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        name = try c.decodeIfPresent(String.self, forKey: .name) ?? ""
+        goals = try c.decodeIfPresent([GoalItem].self, forKey: .goals) ?? []
+        commitments = try c.decodeIfPresent([CommitmentItem].self, forKey: .commitments) ?? []
+        personality = try c.decodeIfPresent(NancyPersonality.self, forKey: .personality) ?? .gentleWit
+        attentionLevel = try c.decodeIfPresent(NancyAttentionLevel.self, forKey: .attentionLevel) ?? .balanced
+        onboardingCompletedAt = try c.decodeIfPresent(Date.self, forKey: .onboardingCompletedAt)
     }
 
     public var isOnboarded: Bool {

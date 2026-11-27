@@ -15,30 +15,30 @@ struct OnboardingFlowView: View {
         let eyebrow: String
         let title: String
         let subtitle: String
-        let metricHint: String
+        let hint: String
     }
 
     private let slides: [TrailerSlide] = [
         TrailerSlide(
             id: 0,
-            eyebrow: "NANCY · PERSONAL RHYTHM",
+            eyebrow: "INTRODUCING NANCY",
             title: "日子很散，\n不该只靠硬撑。",
             subtitle: "接住你随口约好的事，把长期想推进的目标安稳放进今天。",
-            metricHint: "不再面对空白的一天，也不用维护复杂的待办表。"
+            hint: "不再面对空白的一天，也不用维护复杂的待办清单。"
         ),
         TrailerSlide(
             id: 1,
-            eyebrow: "AWARE OF YOUR REAL DAY",
+            eyebrow: "RHYTHM OVER CHECKLISTS",
             title: "懂你的状态，\n才会替你调节奏。",
-            subtitle: "结合昨晚的睡眠、今天的天气与已有日程，状态满格时推一把，累了就轻拿轻放。",
-            metricHint: "练完自动核销进度，不用打卡，没有红点焦虑。"
+            subtitle: "结合昨晚的睡眠、已有日程与本周运动，精力满时推一把，累了就轻拿轻放。",
+            hint: "练完自动核销进度，没有红点催命，不制造内疚。"
         ),
         TrailerSlide(
             id: 2,
             eyebrow: "QUIET BY DEFAULT",
-            title: "只在需要时出现，\n永远站在你这边。",
-            subtitle: "所有修改日程都会先征得你确认，随时可撤销。你永远握有最终控制权。",
-            metricHint: "先放进几件你最近在乎的事，剩下的交给我。"
+            title: "只在需要时开口，\n永远站在你这边。",
+            subtitle: "所有写入系统日历的动作都会先请你确认，并随时支持一键撤销。",
+            hint: "先放进几件你最近在乎的事，剩下的交给我。"
         ),
     ]
 
@@ -60,7 +60,6 @@ struct OnboardingFlowView: View {
     @State private var stage: Stage = .trailer
     @State private var currentSlide = 0
 
-    // Functional setup state
     @State private var userName = ""
     @State private var goals: [GoalItem] = []
     @State private var commitments: [CommitmentItem] = []
@@ -87,11 +86,12 @@ struct OnboardingFlowView: View {
         .animation(NancyMotion.surface, value: stage)
     }
 
-    // MARK: - Stage 1: Cinematic Trailer
+    // MARK: - Stage 1: Cinematic Moonlight Ocean Trailer
 
     private var trailerStage: some View {
         VStack(spacing: 0) {
             HStack {
+                MetallicNancyWordmark()
                 Spacer()
                 Button("跳过") {
                     withAnimation(NancyMotion.surface) {
@@ -100,43 +100,44 @@ struct OnboardingFlowView: View {
                 }
                 .font(NancyTypography.metadata)
                 .foregroundStyle(NancyColor.textSecondary)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
+            .padding(.horizontal, 22)
+            .padding(.top, 12)
 
             Spacer(minLength: 24)
 
-            PresenceOrb(state: .present, diameter: 46)
-                .padding(.bottom, 28)
+            PresenceOrb(state: .present, diameter: 48)
+                .padding(.bottom, 26)
 
             TabView(selection: $currentSlide) {
                 ForEach(slides) { slide in
-                    VStack(spacing: 18) {
+                    VStack(spacing: 16) {
                         Text(slide.eyebrow)
                             .font(NancyTypography.micro)
-                            .tracking(2.4)
-                            .foregroundStyle(NancyColor.iceSoft)
+                            .tracking(2.6)
+                            .foregroundStyle(NancyColor.ice)
 
                         Text(slide.title)
-                            .font(.system(size: 30, weight: .medium, design: .rounded))
+                            .font(NancyTypography.editorialHero)
                             .multilineTextAlignment(.center)
                             .lineSpacing(6)
                             .foregroundStyle(NancyColor.textPrimary)
+                            .shadow(color: NancyColor.canvas.opacity(0.75), radius: 14, y: 2)
 
                         Text(slide.subtitle)
                             .font(NancyTypography.body)
                             .multilineTextAlignment(.center)
                             .lineSpacing(5)
-                            .foregroundStyle(NancyColor.textSecondary)
+                            .foregroundStyle(NancyColor.textBody)
                             .padding(.horizontal, 28)
 
-                        Text(slide.metricHint)
+                        Text(slide.hint)
                             .font(NancyTypography.metadata)
                             .multilineTextAlignment(.center)
-                            .foregroundStyle(NancyColor.ice.opacity(0.75))
-                            .padding(.top, 6)
+                            .foregroundStyle(NancyColor.iceSoft)
+                            .padding(.top, 4)
                             .padding(.horizontal, 32)
                     }
                     .tag(slide.id)
@@ -149,11 +150,11 @@ struct OnboardingFlowView: View {
                 ForEach(slides) { slide in
                     Capsule()
                         .fill(currentSlide == slide.id ? NancyColor.ice : NancyColor.hairline.opacity(2.4))
-                        .frame(width: currentSlide == slide.id ? 22 : 6, height: 5)
+                        .frame(width: currentSlide == slide.id ? 24 : 6, height: 5)
                         .animation(NancyMotion.quick, value: currentSlide)
                 }
             }
-            .padding(.top, 10)
+            .padding(.top, 8)
 
             Spacer()
 
@@ -177,10 +178,9 @@ struct OnboardingFlowView: View {
                 .foregroundStyle(NancyColor.textPrimary)
                 .frame(maxWidth: .infinity)
                 .frame(height: 52)
-                .background(NancyColor.surface.opacity(0.85), in: Capsule())
-                .overlay(
-                    Capsule().stroke(NancyColor.ice.opacity(0.32), lineWidth: 0.9)
-                )
+                .background(NancyColor.focalTop.opacity(0.75), in: Capsule())
+                .overlay(Capsule().stroke(NancyColor.ice.opacity(0.36), lineWidth: 0.9))
+                .shadow(color: .black.opacity(0.5), radius: 18, y: 10)
             }
             .buttonStyle(.plain)
             .padding(.horizontal, 24)
@@ -193,23 +193,22 @@ struct OnboardingFlowView: View {
     private var functionalSetupStage: some View {
         VStack(spacing: 14) {
             HStack(spacing: 10) {
-                PresenceOrb(state: .listening)
+                PresenceOrb(state: .listening, diameter: 20)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("先放进几件你在乎的事")
-                        .font(NancyTypography.sectionTitle)
+                        .font(NancyTypography.editorialCardTitle)
                         .foregroundStyle(NancyColor.textPrimary)
-                    Text("选几项灵感，或者随手写一句，以后随时都能改。")
+                    Text("点选灵感或随手写一句，以后随时能在「节奏」里调整。")
                         .font(NancyTypography.micro)
                         .foregroundStyle(NancyColor.textSecondary)
                 }
                 Spacer()
             }
             .padding(.horizontal, 18)
-            .padding(.top, 10)
+            .padding(.top, 12)
 
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    // 1. Name
+                VStack(alignment: .leading, spacing: 16) {
                     GlassSurface(cornerRadius: 20) {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("怎么称呼你")
@@ -228,11 +227,10 @@ struct OnboardingFlowView: View {
                         .padding(16)
                     }
 
-                    // 2. Goals (Projects & Fitness)
                     GlassSurface(cornerRadius: 20) {
                         VStack(alignment: .leading, spacing: 12) {
                             HStack {
-                                Text("长期想推进 & 运动节奏")
+                                Text("长期推进 & 运动节奏")
                                     .font(NancyTypography.metadata)
                                     .foregroundStyle(NancyColor.iceSoft)
                                 Spacer()
@@ -243,42 +241,38 @@ struct OnboardingFlowView: View {
                                 }
                             }
 
-                            // Quick presets
-                            FlowChipGrid(items: goalPresets) { preset in
-                                let isAdded = goals.contains { $0.title == preset.title }
-                                Button {
-                                    togglePreset(preset)
-                                } label: {
-                                    HStack(spacing: 5) {
-                                        Image(systemName: isAdded ? "checkmark" : "plus")
-                                            .font(.system(size: 10, weight: .semibold))
-                                        Text(preset.title)
-                                            .font(NancyTypography.metadata)
-                                    }
-                                    .foregroundStyle(isAdded ? NancyColor.ice : NancyColor.textPrimary.opacity(0.82))
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 8)
-                                    .background(
-                                        (isAdded ? NancyColor.ice.opacity(0.14) : Color.white.opacity(0.05)),
-                                        in: Capsule()
-                                    )
-                                    .overlay(
-                                        Capsule().stroke(
-                                            isAdded ? NancyColor.ice.opacity(0.4) : NancyColor.hairline,
-                                            lineWidth: 0.7
+                            FlowLayout(spacing: 8) {
+                                ForEach(goalPresets) { preset in
+                                    let isAdded = goals.contains { $0.title == preset.title }
+                                    Button { togglePreset(preset) } label: {
+                                        HStack(spacing: 5) {
+                                            Image(systemName: isAdded ? "checkmark" : "plus")
+                                                .font(.system(size: 10, weight: .semibold))
+                                            Text(preset.title)
+                                                .font(NancyTypography.metadata)
+                                        }
+                                        .foregroundStyle(isAdded ? NancyColor.ice : NancyColor.textPrimary.opacity(0.84))
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 8)
+                                        .background(
+                                            (isAdded ? NancyColor.ice.opacity(0.16) : Color.white.opacity(0.05)),
+                                            in: Capsule()
                                         )
-                                    )
+                                        .overlay(
+                                            Capsule().stroke(
+                                                isAdded ? NancyColor.ice.opacity(0.42) : NancyColor.hairline,
+                                                lineWidth: 0.75
+                                            )
+                                        )
+                                    }
+                                    .buttonStyle(.plain)
                                 }
-                                .buttonStyle(.plain)
                             }
 
-                            // Custom goal input
                             HStack(spacing: 8) {
                                 Menu {
                                     ForEach(GoalKind.allCases) { kind in
-                                        Button(kind.displayTitle) {
-                                            customGoalKind = kind
-                                        }
+                                        Button(kind.displayTitle) { customGoalKind = kind }
                                     }
                                 } label: {
                                     Text(customGoalKind.displayTitle)
@@ -286,7 +280,7 @@ struct OnboardingFlowView: View {
                                         .foregroundStyle(NancyColor.ice)
                                         .padding(.horizontal, 9)
                                         .padding(.vertical, 7)
-                                        .background(NancyColor.ice.opacity(0.1), in: Capsule())
+                                        .background(NancyColor.ice.opacity(0.12), in: Capsule())
                                 }
 
                                 TextField(
@@ -300,9 +294,7 @@ struct OnboardingFlowView: View {
                                 .onSubmit { addCustomGoal() }
 
                                 if !customGoalText.trimmingCharacters(in: .whitespaces).isEmpty {
-                                    Button {
-                                        addCustomGoal()
-                                    } label: {
+                                    Button { addCustomGoal() } label: {
                                         Image(systemName: "plus.circle.fill")
                                             .foregroundStyle(NancyColor.ice)
                                     }
@@ -332,7 +324,7 @@ struct OnboardingFlowView: View {
                                                 goals.removeAll { $0.id == goal.id }
                                             } label: {
                                                 Image(systemName: "xmark")
-                                                    .font(.system(size: 11, weight: .medium))
+                                                    .font(.system(size: 11))
                                                     .foregroundStyle(NancyColor.textTertiary)
                                                     .frame(width: 28, height: 28)
                                             }
@@ -345,7 +337,6 @@ struct OnboardingFlowView: View {
                         .padding(16)
                     }
 
-                    // 3. Upcoming Commitments
                     GlassSurface(cornerRadius: 20) {
                         VStack(alignment: .leading, spacing: 10) {
                             Text("近期随口约好的事（可选）")
@@ -356,7 +347,7 @@ struct OnboardingFlowView: View {
                                 TextField(
                                     "",
                                     text: $customCommitmentText,
-                                    prompt: Text("如：和老友吃饭")
+                                    prompt: Text("如：和老友吃火锅")
                                         .foregroundStyle(NancyColor.textTertiary)
                                 )
                                 .font(NancyTypography.body)
@@ -370,12 +361,10 @@ struct OnboardingFlowView: View {
                                 )
                                 .font(NancyTypography.body)
                                 .foregroundStyle(NancyColor.ice)
-                                .frame(width: 74)
+                                .frame(width: 72)
                                 .onSubmit { addCommitment() }
 
-                                Button {
-                                    addCommitment()
-                                } label: {
+                                Button { addCommitment() } label: {
                                     Image(systemName: "plus.circle.fill")
                                         .foregroundStyle(
                                             customCommitmentText.trimmingCharacters(in: .whitespaces).isEmpty
@@ -395,7 +384,7 @@ struct OnboardingFlowView: View {
                                         Spacer()
                                         Text(item.whenHint)
                                             .font(NancyTypography.micro)
-                                            .foregroundStyle(NancyColor.iceSoft)
+                                            .foregroundStyle(NancyColor.ice)
                                         Button {
                                             commitments.removeAll { $0.id == item.id }
                                         } label: {
@@ -412,7 +401,7 @@ struct OnboardingFlowView: View {
                         .padding(16)
                     }
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, 18)
                 .padding(.bottom, 18)
             }
             .scrollDismissesKeyboard(.interactively)
@@ -428,12 +417,12 @@ struct OnboardingFlowView: View {
                     .foregroundStyle(NancyColor.textPrimary)
                     .frame(maxWidth: .infinity)
                     .frame(height: 50)
-                    .background(NancyColor.surface.opacity(0.88), in: Capsule())
-                    .overlay(Capsule().stroke(NancyColor.ice.opacity(0.34), lineWidth: 0.9))
+                    .background(NancyColor.focalTop.opacity(0.8), in: Capsule())
+                    .overlay(Capsule().stroke(NancyColor.ice.opacity(0.36), lineWidth: 0.9))
             }
             .buttonStyle(.plain)
             .padding(.horizontal, 20)
-            .padding(.bottom, 20)
+            .padding(.bottom, 22)
         }
     }
 
@@ -443,14 +432,14 @@ struct OnboardingFlowView: View {
         VStack(spacing: 16) {
             Spacer(minLength: 16)
 
-            PresenceOrb(state: .present, diameter: 32)
+            PresenceOrb(state: .present, diameter: 34)
 
             VStack(spacing: 8) {
                 Text("连接真实生活信号")
-                    .font(NancyTypography.hero)
+                    .font(NancyTypography.editorialGreeting)
                     .foregroundStyle(NancyColor.textPrimary)
 
-                Text("全部可选，不连也能正常使用。随时可以在右上角开关。")
+                Text("全部可选，不连也能正常使用。随时可以在「我的」里开关。")
                     .font(NancyTypography.metadata)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(NancyColor.textSecondary)
@@ -463,40 +452,31 @@ struct OnboardingFlowView: View {
                     title: "系统日历",
                     detail: "读取固定日程避免撞车；任何写入都会先请你确认并支持撤销。",
                     state: store.calendarPermission
-                ) {
-                    Task { await store.connectCalendar() }
-                }
+                ) { Task { await store.connectCalendar() } }
 
                 sourceCard(
                     icon: "heart.text.square",
                     title: "Apple 健康",
                     detail: "看昨晚睡眠帮你调节奏；手表或健身记录会自动核销本周运动。",
                     state: store.healthPermission
-                ) {
-                    Task { await store.connectHealth() }
-                }
+                ) { Task { await store.connectHealth() } }
 
                 sourceCard(
                     icon: "cloud.sun",
                     title: "当地天气",
-                    detail: "阵雨或降温前提前知会一声，不再盲目出门。",
+                    detail: "仅在雨雪真正影响户外或出行安排时提前知会一声。",
                     state: store.weatherPermission
-                ) {
-                    Task { await store.connectWeather() }
-                }
+                ) { Task { await store.connectWeather() } }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 18)
             .padding(.top, 8)
 
             Spacer()
 
-            Button {
-                finishOnboarding()
-            } label: {
+            Button { finishOnboarding() } label: {
                 HStack(spacing: 8) {
                     if isFinishing {
-                        ProgressView()
-                            .tint(NancyColor.ice)
+                        ProgressView().tint(NancyColor.ice)
                     }
                     Text(isFinishing ? "正在为你准备今天..." : "进入今天")
                         .font(NancyTypography.action)
@@ -504,13 +484,13 @@ struct OnboardingFlowView: View {
                 .foregroundStyle(NancyColor.textPrimary)
                 .frame(maxWidth: .infinity)
                 .frame(height: 52)
-                .background(NancyColor.ice.opacity(0.14), in: Capsule())
-                .overlay(Capsule().stroke(NancyColor.ice.opacity(0.42), lineWidth: 0.9))
+                .background(NancyColor.ice.opacity(0.18), in: Capsule())
+                .overlay(Capsule().stroke(NancyColor.ice.opacity(0.45), lineWidth: 0.9))
             }
             .buttonStyle(.plain)
             .disabled(isFinishing)
-            .padding(.horizontal, 20)
-            .padding(.bottom, 26)
+            .padding(.horizontal, 22)
+            .padding(.bottom, 28)
         }
     }
 
@@ -546,7 +526,7 @@ struct OnboardingFlowView: View {
                         .foregroundStyle(NancyColor.positive)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
-                        .background(NancyColor.positive.opacity(0.12), in: Capsule())
+                        .background(NancyColor.positive.opacity(0.14), in: Capsule())
                 } else if state == .unavailable {
                     Text("暂不可用")
                         .font(NancyTypography.micro)
@@ -557,15 +537,13 @@ struct OnboardingFlowView: View {
                         .foregroundStyle(NancyColor.ice)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 7)
-                        .background(NancyColor.ice.opacity(0.12), in: Capsule())
+                        .background(NancyColor.ice.opacity(0.14), in: Capsule())
                         .buttonStyle(.plain)
                 }
             }
             .padding(14)
         }
     }
-
-    // MARK: - Helpers
 
     private func togglePreset(_ preset: PresetSuggestion) {
         if let idx = goals.firstIndex(where: { $0.title == preset.title }) {
@@ -620,19 +598,6 @@ struct OnboardingFlowView: View {
                 commitments: commitments
             )
             isFinishing = false
-        }
-    }
-}
-
-private struct FlowChipGrid<Item: Identifiable, Content: View>: View {
-    let items: [Item]
-    @ViewBuilder let content: (Item) -> Content
-
-    var body: some View {
-        FlowLayout(spacing: 8) {
-            ForEach(items) { item in
-                content(item)
-            }
         }
     }
 }

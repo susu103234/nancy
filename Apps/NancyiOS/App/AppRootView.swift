@@ -2,13 +2,18 @@ import SwiftUI
 
 struct AppRootView: View {
     @Environment(NancyAppStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var dockRippleScale: CGFloat = 0.72
+    @State private var dockRippleOpacity: Double = 0
 
     var body: some View {
         @Bindable var store = store
-        let profile = store.ambientProfile
 
         ZStack {
-            AmbientBackdrop(profile: profile)
+            MoonlightOceanBackdrop(
+                heroHeight: store.profile.isOnboarded ? 390 : 480,
+                heroOpacity: store.selectedTab == .today ? 0.94 : 0.76
+            )
 
             if store.profile.isOnboarded {
                 mainShell
@@ -18,112 +23,115 @@ struct AppRootView: View {
                     .transition(.opacity)
             }
         }
-        .environment(\.nancyAmbientProfile, profile)
         .animation(NancyMotion.surface, value: store.profile.isOnboarded)
-        .sheet(isPresented: $store.isSettingsPresented) {
-            SettingsDrawerView()
+        .sheet(isPresented: $store.isStewardPresented) {
+            StewardDrawerView()
                 .environment(store)
+                .presentationDetents([.fraction(0.68), .large])
                 .presentationDragIndicator(.visible)
+                .presentationCornerRadius(32)
+                .presentationBackground {
+                    LinearGradient(
+                        colors: [
+                            Color(red: 0.051, green: 0.106, blue: 0.149).opacity(0.96),
+                            Color(red: 0.027, green: 0.055, blue: 0.078).opacity(0.99),
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                }
         }
         .task {
             await store.onAppAppear()
         }
     }
 
+    // MARK: - Main Shell (No Outer Box, Full-Bleed Moonlight Ocean + Floating Crystal Dock)
+
     private var mainShell: some View {
-        VStack(spacing: 12) {
-            topMetadataBar
+        ZStack(alignment: .bottom) {
+            VStack(spacing: 0) {
+                topBrandBar
 
-            GlassSurface(cornerRadius: 26) {
-                VStack(spacing: 0) {
-                    presenceHeader
-
-                    Rectangle()
-                        .fill(NancyColor.hairline)
-                        .frame(height: 0.7)
-                        .padding(.horizontal, 18)
-
-                    Group {
-                        switch store.selectedTab {
-                        case .today:
-                            TodayView()
-                        case .plan:
-                            PlanView()
-                        }
+                Group {
+                    switch store.selectedTab {
+                    case .today:
+                        TodayView()
+                    case .plan:
+                        PlanView()
+                    case .me:
+                        MeView()
                     }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            bottomTabBar
+            // Soft bottom fade so scrolling content glides cleanly behind the crystal dock
+            LinearGradient(
+                stops: [
+                    .init(color: .clear, location: 0.0),
+                    .init(color: NancyColor.canvas.opacity(0.72), location: 0.52),
+                    .init(color: NancyColor.canvas.opacity(0.96), location: 1.0),
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .frame(height: 112)
+            .ignoresSafeArea(edges: .bottom)
+            .allowsHitTesting(false)
+
+            floatingCrystalDock
+                .padding(.horizontal, 16)
+                .padding(.bottom, 8)
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 6)
-        .padding(.bottom, 10)
     }
 
-    private var topMetadataBar: some View {
-        HStack {
-            Text(store.todayDisplayDate)
-                .font(NancyTypography.metadata)
-                .foregroundStyle(NancyColor.textSecondary)
+    // MARK: - Top Brand Identity Bar
+
+    private var topBrandBar: some View {
+        HStack(spacing: 10) {
+            HStack(spacing: 6) {
+                PresenceOrb(state: store.presenceState, diameter: 18)
+                    .frame(width: 32, height: 32)
+                MetallicNancyWordmark()
+            }
 
             Spacer()
 
-            if !store.hasAPIKey {
+            if let weather = store.weatherSnapshot {
+                HStack(spacing: 5) {
+                    Circle()
+                        .fill(NancyColor.ice)
+                        .frame(width: 5, height: 5)
+                    Text(weather.compactChip)
+                        .font(NancyTypography.micro)
+                        .foregroundStyle(NancyColor.textPrimary.opacity(0.86))
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(NancyColor.surface.opacity(0.62), in: Capsule())
+                .overlay(Capsule().stroke(NancyColor.ice.opacity(0.22), lineWidth: 0.7))
+            } else if !store.hasAPIKey {
                 Button {
-                    store.isSettingsPresented = true
+                    withAnimation(NancyMotion.quick) {
+                        store.selectedTab = .me
+                    }
                 } label: {
                     HStack(spacing: 5) {
                         Circle()
                             .fill(NancyColor.warning)
-                            .frame(width: 6, height: 6)
+                            .frame(width: 5, height: 5)
                         Text("配置大脑")
                             .font(NancyTypography.micro)
                             .foregroundStyle(NancyColor.warning)
                     }
                     .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .background(NancyColor.surface.opacity(0.85), in: Capsule())
-                    .overlay(Capsule().stroke(NancyColor.warning.opacity(0.35), lineWidth: 0.7))
+                    .padding(.vertical, 6)
+                    .background(NancyColor.surface.opacity(0.72), in: Capsule())
+                    .overlay(Capsule().stroke(NancyColor.warning.opacity(0.32), lineWidth: 0.7))
                 }
                 .buttonStyle(.plain)
-            } else {
-                HStack(spacing: 5) {
-                    Circle()
-                        .fill(NancyColor.ice)
-                        .frame(width: 5, height: 5)
-                    Text("LIVE")
-                        .font(NancyTypography.micro)
-                        .tracking(1.0)
-                        .foregroundStyle(NancyColor.iceSoft)
-                }
-                .padding(.horizontal, 9)
-                .padding(.vertical, 4)
-                .background(NancyColor.surface.opacity(0.65), in: Capsule())
-                .overlay(Capsule().stroke(NancyColor.hairline, lineWidth: 0.7))
             }
-        }
-        .padding(.horizontal, 4)
-    }
-
-    private var presenceHeader: some View {
-        HStack(spacing: 10) {
-            PresenceOrb(state: store.presenceState)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text("NANCY")
-                    .font(NancyTypography.metadata)
-                    .tracking(2.2)
-                    .foregroundStyle(NancyColor.textPrimary)
-
-                Text(store.presenceState == .thinking ? "正在梳理今天..." : store.selectedTab == .today ? "今日判断" : "节奏与安排")
-                    .font(NancyTypography.micro)
-                    .foregroundStyle(NancyColor.textSecondary)
-            }
-
-            Spacer()
 
             if store.selectedTab == .today {
                 Button {
@@ -134,65 +142,135 @@ struct AppRootView: View {
                 } label: {
                     Image(systemName: "arrow.clockwise")
                         .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(NancyColor.textSecondary)
+                        .foregroundStyle(NancyColor.textPrimary.opacity(0.78))
                         .frame(width: 34, height: 34)
-                        .contentShape(Circle())
+                        .background(NancyColor.surface.opacity(0.58), in: Circle())
+                        .overlay(Circle().stroke(NancyColor.hairline, lineWidth: 0.7))
                 }
                 .buttonStyle(.plain)
                 .disabled(store.isRefreshingBrief)
                 .accessibilityLabel("刷新今日判断")
             }
-
-            Button {
-                store.isSettingsPresented = true
-            } label: {
-                Image(systemName: "slider.horizontal.3")
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundStyle(NancyColor.textSecondary)
-                    .frame(width: 36, height: 36)
-                    .contentShape(Circle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("记忆与设置")
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
+        .padding(.horizontal, 18)
+        .padding(.top, 6)
+        .padding(.bottom, 4)
     }
 
-    private var bottomTabBar: some View {
-        HStack(spacing: 8) {
-            ForEach(MainTab.allCases) { tab in
-                let selected = store.selectedTab == tab
-                Button {
-                    withAnimation(NancyMotion.quick) {
-                        store.selectedTab = tab
-                    }
-                } label: {
-                    HStack(spacing: 7) {
-                        Image(systemName: tab.systemImage)
-                            .font(.system(size: 13, weight: .medium))
-                        Text(tab.title)
-                            .font(NancyTypography.action)
-                    }
-                    .foregroundStyle(selected ? NancyColor.ice : NancyColor.textSecondary)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 44)
-                    .background {
-                        if selected {
-                            Capsule()
-                                .fill(NancyColor.ice.opacity(0.10))
-                                .overlay(
-                                    Capsule().stroke(NancyColor.ice.opacity(0.24), lineWidth: 0.7)
+    // MARK: - Floating Crystal Bottom Dock + Raised Center PresenceOrb
+
+    private var floatingCrystalDock: some View {
+        HStack(spacing: 0) {
+            dockTabButton(tab: .today, systemImage: "sun.max")
+            dockTabButton(tab: .plan, systemImage: "water.waves")
+
+            // Center Raised Luminous PresenceOrb ("问 Nancy")
+            Button {
+                triggerDockRippleAndOpenSteward()
+            } label: {
+                VStack(spacing: 3) {
+                    ZStack {
+                        // Outward expanding click ripple (Nancy design invariant)
+                        Circle()
+                            .stroke(NancyColor.ice.opacity(dockRippleOpacity), lineWidth: 1.2)
+                            .frame(width: 36, height: 36)
+                            .scaleEffect(dockRippleScale)
+
+                        Circle()
+                            .fill(
+                                RadialGradient(
+                                    colors: [
+                                        Color(red: 0.086, green: 0.188, blue: 0.259),
+                                        Color(red: 0.039, green: 0.086, blue: 0.125),
+                                    ],
+                                    center: UnitPoint(x: 0.3, y: 0.25),
+                                    startRadius: 2,
+                                    endRadius: 30
                                 )
-                        }
+                            )
+                            .frame(width: 56, height: 56)
+                            .overlay(
+                                Circle().stroke(NancyColor.ice.opacity(0.36), lineWidth: 0.9)
+                            )
+                            .shadow(color: .black.opacity(0.65), radius: 14, y: 8)
+                            .shadow(color: NancyColor.glow.opacity(0.24), radius: 14, y: 2)
+
+                        PresenceOrb(state: store.presenceState, diameter: 21)
+                            .frame(width: 44, height: 44)
+                            .allowsHitTesting(false)
                     }
-                    .contentShape(Capsule())
+                    .offset(y: -14)
+
+                    Text("问 Nancy")
+                        .font(NancyTypography.micro)
+                        .foregroundStyle(NancyColor.ice)
+                        .offset(y: -15)
                 }
-                .buttonStyle(.plain)
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("问 Nancy")
+
+            dockTabButton(tab: .me, systemImage: "slider.horizontal.3")
+        }
+        .frame(height: 62)
+        .padding(.horizontal, 10)
+        .background {
+            Capsule()
+                .fill(.ultraThinMaterial)
+                .overlay(
+                    Capsule()
+                        .fill(Color(red: 0.031, green: 0.067, blue: 0.098).opacity(0.80))
+                )
+        }
+        .overlay(
+            Capsule()
+                .stroke(
+                    LinearGradient(
+                        colors: [
+                            NancyColor.ice.opacity(0.24),
+                            NancyColor.hairline,
+                            Color.white.opacity(0.05),
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 0.8
+                )
+        )
+        .shadow(color: .black.opacity(0.62), radius: 24, y: 12)
+    }
+
+    private func dockTabButton(tab: MainTab, systemImage: String) -> some View {
+        let selected = store.selectedTab == tab
+        return Button {
+            withAnimation(NancyMotion.quick) {
+                store.selectedTab = tab
+            }
+        } label: {
+            VStack(spacing: 4) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 16, weight: selected ? .semibold : .regular))
+                Text(tab.title)
+                    .font(NancyTypography.micro)
+            }
+            .foregroundStyle(selected ? NancyColor.ice : NancyColor.textSecondary.opacity(0.75))
+            .frame(maxWidth: .infinity)
+            .frame(height: 48)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func triggerDockRippleAndOpenSteward() {
+        if !reduceMotion {
+            dockRippleScale = 0.76
+            dockRippleOpacity = 0.62
+            withAnimation(NancyMotion.feedback) {
+                dockRippleScale = 1.95
+                dockRippleOpacity = 0
             }
         }
-        .padding(4)
-        .background(NancyColor.surface.opacity(0.84), in: Capsule())
-        .overlay(Capsule().stroke(NancyColor.hairline, lineWidth: 0.8))
+        store.isStewardPresented = true
     }
 }

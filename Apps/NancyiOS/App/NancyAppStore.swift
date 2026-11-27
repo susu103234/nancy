@@ -5,20 +5,15 @@ import Observation
 enum MainTab: String, CaseIterable, Identifiable {
     case today
     case plan
+    case me
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .today: "今天"
+        case .today: "今日"
         case .plan: "节奏"
-        }
-    }
-
-    var systemImage: String {
-        switch self {
-        case .today: "sun.max"
-        case .plan: "calendar.day.timeline.left"
+        case .me: "我的"
         }
     }
 }
@@ -44,9 +39,11 @@ final class NancyAppStore {
     private(set) var healthPermission: PermissionState = .notDetermined
     private(set) var weatherPermission: PermissionState = .notDetermined
 
-    // UI state
+    // UI & Interaction state
     var selectedTab: MainTab = .today
-    var isSettingsPresented = false
+    var isStewardPresented = false
+    private(set) var activeWorkingProposalID: String?
+    private(set) var deferredProposalIDs: Set<String> = []
     private(set) var isRefreshingBrief = false
     private(set) var isSendingMessage = false
     private(set) var isWrappingEvening = false
@@ -106,29 +103,16 @@ final class NancyAppStore {
         refreshPermissionStates()
     }
 
-    // MARK: - Derived Properties
+    // MARK: - Derived Editorial Metrics
 
     var presenceState: PresenceState {
         if isRefreshingBrief || isSendingMessage || isWrappingEvening {
             return .thinking
         }
+        if isStewardPresented {
+            return .listening
+        }
         return .present
-    }
-
-    var ambientProfile: NancyAmbientProfile {
-        if !profile.isOnboarded {
-            return .intro
-        }
-        if selectedTab == .plan {
-            return .plan
-        }
-        if dayClock.isEveningWindow(at: Date()) {
-            return .evening
-        }
-        if let sleep = healthSnapshot?.sleepDurationMinutes, sleep < 390 {
-            return .recovery
-        }
-        return .morning
     }
 
     var shouldShowEveningWrap: Bool {
@@ -144,8 +128,98 @@ final class NancyAppStore {
     var todayDisplayDate: String {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "zh_CN")
-        formatter.dateFormat = "M月d日 EEEE"
+        formatter.dateFormat = "EEEE · M 月 d 日"
         return formatter.string(from: Date())
+    }
+
+    var tideMoodLabel: String {
+        let now = Date()
+        if dayClock.isLateNight(at: now) {
+            return "夜潮退去 · 守候"
+        }
+        if dayClock.isEveningWindow(at: now) {
+            return "晚间轻收尾"
+        }
+        if let sleep = healthSnapshot?.sleepDurationMinutes, sleep < 390 {
+            return "低潮期 · 轻节奏"
+        }
+        if activeWorkingProposalID != nil {
+            return "静谧推进中"
+        }
+        return "平稳推进"
+    }
+
+    var sleepMetricValue: String {
+        healthSnapshot?.formattedSleep ?? "—"
+    }
+
+    var sleepMetricSub: String {
+        if let mins = healthSnapshot?.sleepDurationMinutes {
+            if mins < 390 { return "略短 · 已调轻" }
+            if mins >= 450 { return "恢复饱满" }
+            return "状态平稳"
+        }
+        return healthPermission == .authorized ? "暂无昨晚记录" : "轻点我的连接"
+    }
+
+    var timedEventsToday: [CalendarEventSnapshot] {
+        calendarEvents.filter { !$0.isAllDay }.sorted { $0.startDate < $1.startDate }
+    }
+
+    var openCommitments: [CommitmentItem] {
+        profile.commitments.filter { !$0.isResolved }
+    }
+
+    var eventsMetricValue: String {
+        let count = timedEventsToday.count
+        return "\(count) 项"
+    }
+
+    var eventsMetricSub: String {
+        if calendarPermission != .authorized {
+            return "尚未连日历"
+        }
+        if timedEventsToday.isEmpty {
+            return "全天留白"
+        }
+        if timedEventsToday.count >= 4 {
+            return "边界偏密"
+        }
+        return "有整块空档"
+    }
+
+    var primaryFitnessGoal: GoalItem? {
+        profile.goals.first(where: { $0.kind == .fitness })
+    }
+
+    var workoutMetricValue: String {
+        if let goal = primaryFitnessGoal {
+            if let target = goal.weeklyTargetCount {
+                return "\(goal.completedCountThisWeek) / \(target)"
+            }
+            return "\(goal.completedCountThisWeek) 次"
+        }
+        let synced = healthSnapshot?.workoutsThisWeek.count ?? 0
+        return "\(synced) 次"
+    }
+
+    var workoutMetricSub: String {
+        if let synced = healthSnapshot?.workoutsThisWeek.count, synced > 0 {
+            return "健康自动同步"
+        }
+        return primaryFitnessGoal != nil ? "本周进度" : "Apple 健康"
+    }
+
+    var quietSummaryLine: String {
+        var parts: [String] = []
+        if dailyBrief?.proposedAction != nil {
+            parts.append("替你留了 1 段推进")
+        }
+        if !openCommitments.isEmpty {
+            parts.append("记着 \(openCommitments.count) 项约定")
+        }
+        parts.append("其余保持安静")
+        return parts.joined(separator: " · ")
     }
 
     // MARK: - Lifecycle
@@ -180,6 +254,8 @@ final class NancyAppStore {
             name: name.trimmingCharacters(in: .whitespacesAndNewlines),
             goals: goals,
             commitments: commitments,
+            personality: profile.personality,
+            attentionLevel: profile.attentionLevel,
             onboardingCompletedAt: Date()
         )
         lastActiveAt = Date()
@@ -191,7 +267,7 @@ final class NancyAppStore {
 
     func replayOnboarding() {
         profile.onboardingCompletedAt = nil
-        isSettingsPresented = false
+        selectedTab = .today
         persist()
     }
 
@@ -261,8 +337,6 @@ final class NancyAppStore {
         }
     }
 
-    /// Automatically credits weekly fitness goals from real HealthKit workouts
-    /// so the user never has to manually check in after hitting the gym or tennis court.
     private func syncFitnessCreditsFromHealthKit(workouts: [WorkoutSnapshot]) {
         guard !workouts.isEmpty else { return }
         var changed = false
@@ -315,9 +389,9 @@ final class NancyAppStore {
         do {
             let brief = try await llmProvider.generateDailyBrief(context: context)
             dailyBrief = brief
+            deferredProposalIDs.removeAll()
             persist()
         } catch {
-            // Graceful fallback: never show an empty broken screen.
             dailyBrief = FallbackDayPolicy.makeBrief(from: context)
             statusBanner = "已切换离线温柔兜底：\(error.localizedDescription)"
             persist()
@@ -332,7 +406,29 @@ final class NancyAppStore {
         lastBriefAnimatedID = brief.id
     }
 
-    // MARK: - Live Chat
+    // MARK: - Proposal Working & Deferral States
+
+    func deferProposal(_ proposalID: String) {
+        deferredProposalIDs.insert(proposalID)
+    }
+
+    func restoreDeferredProposal(_ proposalID: String) {
+        deferredProposalIDs.remove(proposalID)
+    }
+
+    func isProposalDeferred(_ proposalID: String) -> Bool {
+        deferredProposalIDs.contains(proposalID)
+    }
+
+    func startWorking(on proposalID: String) {
+        activeWorkingProposalID = proposalID
+    }
+
+    func stopWorking() {
+        activeWorkingProposalID = nil
+    }
+
+    // MARK: - Steward Live Chat
 
     func sendMessage(_ rawText: String) async {
         let text = rawText.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -371,11 +467,17 @@ final class NancyAppStore {
                     at: 0
                 )
             }
+            // If Nancy proposed a fresh calendar block in chat, also elevate it to Today's focal card!
+            if let action = reply.proposedAction, var currentBrief = dailyBrief {
+                currentBrief.proposedAction = action
+                deferredProposalIDs.remove(action.id)
+                dailyBrief = currentBrief
+            }
             persist()
         } catch {
             let fallbackText = hasAPIKey
-                ? "我这边刚断了一下线（\(error.localizedDescription)），等网络稳一点再发我一次，或者直接去「节奏」里记一下也行。"
-                : "还没有填入硅基流动 API Key，点右上角设置配好后，我就能直接听懂并帮你调整安排了。"
+                ? "我这边刚断了一下线（\(error.localizedDescription)），网络稳一点再跟我说一次就好。"
+                : "还没有填入硅基流动 API Key，在底部「我的」里配好后，我就能直接听懂并帮你理进今天了。"
             chatTurns.append(ChatTurn(role: .nancy, text: fallbackText))
             persist()
         }
@@ -464,6 +566,9 @@ final class NancyAppStore {
             try await calendarService.undo(receipt)
             notificationService.cancelReminder(for: receipt.proposalID)
             await ledger.resetAfterUndo(proposalID: receipt.proposalID)
+            if activeWorkingProposalID == receipt.proposalID {
+                activeWorkingProposalID = nil
+            }
             if let idx = receipts.firstIndex(where: { $0.id == receipt.id }) {
                 receipts[idx].status = .undone
                 receipts[idx].undoneAt = Date()
@@ -475,7 +580,17 @@ final class NancyAppStore {
         }
     }
 
-    // MARK: - Plan & Memory Mutations
+    // MARK: - Profile, Goals, Commitments & Memory Mutations
+
+    func updatePersonality(_ personality: NancyPersonality) {
+        profile.personality = personality
+        persist()
+    }
+
+    func updateAttentionLevel(_ level: NancyAttentionLevel) {
+        profile.attentionLevel = level
+        persist()
+    }
 
     func logGoalProgress(goalID: String) {
         guard let idx = profile.goals.firstIndex(where: { $0.id == goalID }) else { return }
@@ -561,7 +676,10 @@ final class NancyAppStore {
         chatTurns = []
         dailyBrief = nil
         lastEveningWrappedDayKey = nil
-        isSettingsPresented = false
+        activeWorkingProposalID = nil
+        deferredProposalIDs = []
+        selectedTab = .today
+        isStewardPresented = false
     }
 
     func dismissStatusBanner() {

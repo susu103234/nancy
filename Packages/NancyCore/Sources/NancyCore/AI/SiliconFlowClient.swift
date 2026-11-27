@@ -44,7 +44,10 @@ public final class SiliconFlowClient: NancyLLMProvider, @unchecked Sendable {
 
     public func generateDailyBrief(context: DailyContext) async throws -> DailyBrief {
         let messages = [
-            ChatPayloadMessage(role: "system", content: NancyPromptBuilder.dailyBriefSystemPrompt()),
+            ChatPayloadMessage(
+                role: "system",
+                content: NancyPromptBuilder.dailyBriefSystemPrompt(personality: context.profile.personality)
+            ),
             ChatPayloadMessage(role: "user", content: NancyPromptBuilder.renderContextSummary(context, calendar: calendar)),
         ]
         let raw = try await completeJSON(messages: messages, temperature: 0.65, maxTokens: 550)
@@ -69,7 +72,10 @@ public final class SiliconFlowClient: NancyLLMProvider, @unchecked Sendable {
         context: DailyContext
     ) async throws -> AssistantReply {
         var messages: [ChatPayloadMessage] = [
-            ChatPayloadMessage(role: "system", content: NancyPromptBuilder.chatSystemPrompt()),
+            ChatPayloadMessage(
+                role: "system",
+                content: NancyPromptBuilder.chatSystemPrompt(personality: context.profile.personality)
+            ),
             ChatPayloadMessage(
                 role: "system",
                 content: "以下是当前真实生活上下文，请据此回答：\n"

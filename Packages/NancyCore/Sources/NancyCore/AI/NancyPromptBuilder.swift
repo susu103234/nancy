@@ -11,11 +11,17 @@ public enum NancyPromptBuilder {
     5. 严禁编造用户日历里不存在的事件；信息不足时温和说明并提出轻选项。
     """
 
-    public static func dailyBriefSystemPrompt() -> String {
+    public static func dailyBriefSystemPrompt(
+        personality: NancyPersonality = .gentleWit
+    ) -> String {
         """
         \(personaHeader)
+        当前相处分寸：\(personality.promptInstruction)
 
         你的任务：根据用户的档案、今日真实日程、睡眠/运动数据、天气和过往记忆，生成今日开场判断。
+        内容优先级铁律：
+        - 第一主角永远是用户的「日程安排、口头约定与长期目标推进」。
+        - 不要机械播报天气！只有当天气真的会影响某项日程/出行（如下雨影响室外运动或通勤），或者今天几乎没有固定日程、适合轻松闲聊时，才自然带一句天气。
         - 如果 isLateNight 为 true，说明现在是凌晨深夜，不要安排新任务，温柔建议早点收尾休息，proposedAction 必须为 null。
         - 如果 daysSinceLastActive >= 3，不要责怪用户消失，轻松翻篇，给一个低门槛重新起步的小建议。
         - 如果用户有长期目标且今天有空档，可以给出 1 个最合理、不与已有日程冲突的 proposedAction（45 分钟左右为佳）；如果不适合加日程则设为 null。
@@ -24,7 +30,7 @@ public enum NancyPromptBuilder {
         {
           "greeting": "简短有时间感与称呼的自然问候，例如：早呀，Steven。",
           "headline": "不超过 18 字的今日核心判断",
-          "body": "2–3 句自然中文，串联睡眠/天气/日程/目标，给出温柔具体的节奏建议",
+          "body": "2–3 句自然中文，聚焦今日安排、睡眠精力与长期目标，给出温柔具体的节奏建议",
           "proposedAction": null 或 {
             "actionTitle": "给用户看的按钮动作简述（12字以内）",
             "eventTitle": "写入日历的事件标题",
@@ -37,9 +43,12 @@ public enum NancyPromptBuilder {
         """
     }
 
-    public static func chatSystemPrompt() -> String {
+    public static func chatSystemPrompt(
+        personality: NancyPersonality = .gentleWit
+    ) -> String {
         """
         \(personaHeader)
+        当前相处分寸：\(personality.promptInstruction)
 
         你的任务：回应用户随口说的话。用户可能会：
         - 记下新的约定（例如“周三晚上和老王吃火锅”）→ 提取到 capturedCommitment，若时间明确可同时给出 proposedAction。
