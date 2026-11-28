@@ -1,12 +1,16 @@
 import SwiftUI
 
-/// Multi-layer nocturnal ocean frosted glass card with specular ice rim.
+/// True translucent smoked-crystal frosted glass module.
+///
+/// Uses live `.ultraThinMaterial` backdrop blur with a subtle neutral smoked-glass
+/// glaze (avoiding heavy opaque dark-navy slabs) so modules adapt naturally to
+/// dawn, clear sky, dusk, rain, and night while preserving Nancy's glacier ice rim.
 struct GlassSurface<Content: View>: View {
     private let cornerRadius: CGFloat
     @ViewBuilder private let content: Content
 
     init(
-        cornerRadius: CGFloat = 24,
+        cornerRadius: CGFloat = 22,
         @ViewBuilder content: () -> Content
     ) {
         self.cornerRadius = cornerRadius
@@ -20,12 +24,14 @@ struct GlassSurface<Content: View>: View {
                     RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                         .fill(.ultraThinMaterial)
 
+                    // Neutral luminous smoked crystal tint — lets sky warmth/coolness breathe softly through
                     RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                         .fill(
                             LinearGradient(
                                 colors: [
-                                    Color(red: 0.051, green: 0.098, blue: 0.137).opacity(0.76),
-                                    Color(red: 0.027, green: 0.059, blue: 0.086).opacity(0.84),
+                                    Color.white.opacity(0.085),
+                                    Color.black.opacity(0.18),
+                                    Color.black.opacity(0.30),
                                 ],
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
@@ -39,9 +45,9 @@ struct GlassSurface<Content: View>: View {
                     .stroke(
                         LinearGradient(
                             colors: [
-                                NancyColor.ice.opacity(0.20),
-                                Color.white.opacity(0.06),
-                                NancyColor.ice.opacity(0.05),
+                                Color.white.opacity(0.24),
+                                NancyColor.ice.opacity(0.18),
+                                Color.white.opacity(0.07),
                             ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
@@ -49,12 +55,12 @@ struct GlassSurface<Content: View>: View {
                         lineWidth: 0.75
                     )
             }
-            .shadow(color: .black.opacity(0.48), radius: 22, y: 12)
+            .shadow(color: .black.opacity(0.26), radius: 18, y: 8)
     }
 }
 
-/// High-contrast glacial-depth focal glass card for Nancy's primary suggestion
-/// and active working state, featuring a restrained traveling specular top-edge sheen.
+/// Elevated crystal focal glass card for Nancy's primary actionable suggestion,
+/// preserving airy transparency with a delicate glacier-ice top refraction sheen.
 struct FocalGlassSurface<Content: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var sheenOffset: CGFloat = -1.2
@@ -63,7 +69,7 @@ struct FocalGlassSurface<Content: View>: View {
     @ViewBuilder private let content: Content
 
     init(
-        cornerRadius: CGFloat = 24,
+        cornerRadius: CGFloat = 22,
         @ViewBuilder content: () -> Content
     ) {
         self.cornerRadius = cornerRadius
@@ -81,24 +87,24 @@ struct FocalGlassSurface<Content: View>: View {
                         .fill(
                             LinearGradient(
                                 stops: [
-                                    .init(color: NancyColor.focalTop.opacity(0.88), location: 0.0),
-                                    .init(color: Color(red: 0.039, green: 0.086, blue: 0.125).opacity(0.92), location: 0.62),
-                                    .init(color: NancyColor.focalBottom.opacity(0.96), location: 1.0),
+                                    .init(color: Color.white.opacity(0.11), location: 0.0),
+                                    .init(color: Color.black.opacity(0.16), location: 0.48),
+                                    .init(color: Color.black.opacity(0.30), location: 1.0),
                                 ],
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             )
                         )
 
-                    // Soft internal glacial ambient bloom
+                    // Subtle glacier ice ambient specular bloom at top-leading corner
                     RadialGradient(
                         colors: [
-                            NancyColor.ice.opacity(0.09),
+                            NancyColor.ice.opacity(0.13),
                             .clear,
                         ],
                         center: .topLeading,
-                        startRadius: 4,
-                        endRadius: 210
+                        startRadius: 6,
+                        endRadius: 200
                     )
                 }
             }
@@ -111,7 +117,7 @@ struct FocalGlassSurface<Content: View>: View {
                                 colors: [
                                     .clear,
                                     NancyColor.ice.opacity(0.75),
-                                    Color.white.opacity(0.85),
+                                    Color.white.opacity(0.88),
                                     NancyColor.ice.opacity(0.75),
                                     .clear,
                                 ],
@@ -131,9 +137,9 @@ struct FocalGlassSurface<Content: View>: View {
                     .stroke(
                         LinearGradient(
                             colors: [
-                                NancyColor.ice.opacity(0.32),
-                                NancyColor.iceSoft.opacity(0.14),
-                                Color.white.opacity(0.05),
+                                NancyColor.ice.opacity(0.38),
+                                Color.white.opacity(0.20),
+                                Color.white.opacity(0.08),
                             ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
@@ -141,8 +147,8 @@ struct FocalGlassSurface<Content: View>: View {
                         lineWidth: 0.85
                     )
             }
-            .shadow(color: .black.opacity(0.58), radius: 26, y: 14)
-            .shadow(color: NancyColor.glow.opacity(0.14), radius: 18, y: 4)
+            .shadow(color: .black.opacity(0.30), radius: 22, y: 10)
+            .shadow(color: NancyColor.glow.opacity(0.10), radius: 14, y: 2)
             .onAppear {
                 guard !reduceMotion else { return }
                 withAnimation(.easeInOut(duration: 6.2).repeatForever(autoreverses: false)) {

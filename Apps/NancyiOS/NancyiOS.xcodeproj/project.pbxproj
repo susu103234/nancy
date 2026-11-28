@@ -10,6 +10,7 @@
 		00534DE6B98AC72F73BEB9AE /* NancyTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = D73EE3976CFDBC9A8E50E3C2 /* NancyTypography.swift */; };
 		07FF243E987FB7107292CAA4 /* NancyLocalPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29EE5CDEE4DB9EB9AC8DBC0 /* NancyLocalPersistence.swift */; };
 		22AE7A2D6C58F96EA17AAC15 /* KeychainSecretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70B517B664DB1F5B75AE0372 /* KeychainSecretStore.swift */; };
+		300E9C6F3B6B257722F83B85 /* NancyDemoDataset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7023948335D8C270E6ACA103 /* NancyDemoDataset.swift */; };
 		34CE8E0BA6538FFC146492AB /* HealthKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1696CCD18E8AB6793AA62DE /* HealthKitService.swift */; };
 		353091D2F7F4135586BFC899 /* NancyColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD07D56ADE84874F69B28BBE /* NancyColor.swift */; };
 		369C8F642E48D308E7EA784A /* LocalNotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33D989C99EC44A9C57EA11A0 /* LocalNotificationService.swift */; };
@@ -28,8 +29,10 @@
 		B968D89FE271CD96B82BB4E6 /* NancyAccessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F026975F4A498C3C1C9BDED /* NancyAccessibility.swift */; };
 		BC97EB87D65C661EBC355131 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 180B124B75E25AA56112CD3E /* Assets.xcassets */; };
 		CECEDE133C720967FB674F9B /* PresenceOrb.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21076E0607C9F83F712B3A6 /* PresenceOrb.swift */; };
+		CFD4267126047C69E4FF0D5D /* NancyBottomMorphCapsule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65DD45EC3D4DC942CD14517D /* NancyBottomMorphCapsule.swift */; };
 		DF95928DA43CFF34A252DE5E /* MoonlightOceanBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E3A72397B8933AE2C8780B /* MoonlightOceanBackdrop.swift */; };
 		E0516A2FEAB34EE7168FC8AD /* NancyTextReveal.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC5A5F94FBF8A1932B0B19CC /* NancyTextReveal.swift */; };
+		E28A9D51CD625D9978A5BF7A /* CloudSeaWeatherBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BFEEF992E32AFD567FF064A /* CloudSeaWeatherBackdrop.swift */; };
 		E5A7D78BDC0A5F6E489C7EF5 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A47F8F971C3D50AAC91731 /* TodayView.swift */; };
 		E83DE0CC6D5E31F2640AF507 /* AppRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91457C71C21D62170F2E8109 /* AppRootView.swift */; };
 		E8D1B4B6E066ADEA8CCA5AC8 /* NancyMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3CE375B705B0D04C7B9E614 /* NancyMotion.swift */; };
@@ -46,6 +49,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0BFEEF992E32AFD567FF064A /* CloudSeaWeatherBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSeaWeatherBackdrop.swift; sourceTree = "<group>"; };
 		148BEC250D3C276D3387D94D /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
 		180B124B75E25AA56112CD3E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1890F0D7D95C8EDBEA94BBAE /* NancyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyApp.swift; sourceTree = "<group>"; };
@@ -53,6 +57,8 @@
 		33D989C99EC44A9C57EA11A0 /* LocalNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNotificationService.swift; sourceTree = "<group>"; };
 		36CD84AB5867A39D1EBCE432 /* NancyiOSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NancyiOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		46E2CB3563FDF30AB20CA7BA /* EventKitCalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventKitCalendarService.swift; sourceTree = "<group>"; };
+		65DD45EC3D4DC942CD14517D /* NancyBottomMorphCapsule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyBottomMorphCapsule.swift; sourceTree = "<group>"; };
+		7023948335D8C270E6ACA103 /* NancyDemoDataset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NancyDemoDataset.swift; sourceTree = "<group>"; };
 		70B517B664DB1F5B75AE0372 /* KeychainSecretStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainSecretStore.swift; sourceTree = "<group>"; };
 		7E80D3F6F7F9235DDBF88805 /* NancyiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NancyiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7ECFAFD2FF76964FCB067AC3 /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
@@ -114,9 +120,11 @@
 		27CECCC942481F2B62DD0D34 /* DesignSystem */ = {
 			isa = PBXGroup;
 			children = (
+				0BFEEF992E32AFD567FF064A /* CloudSeaWeatherBackdrop.swift */,
 				2ED2F94052A842147C5C2204 /* GlassSurface.swift */,
 				C8E3A72397B8933AE2C8780B /* MoonlightOceanBackdrop.swift */,
 				9F026975F4A498C3C1C9BDED /* NancyAccessibility.swift */,
+				65DD45EC3D4DC942CD14517D /* NancyBottomMorphCapsule.swift */,
 				BD07D56ADE84874F69B28BBE /* NancyColor.swift */,
 				F3CE375B705B0D04C7B9E614 /* NancyMotion.swift */,
 				CC5A5F94FBF8A1932B0B19CC /* NancyTextReveal.swift */,
@@ -184,6 +192,7 @@
 				91457C71C21D62170F2E8109 /* AppRootView.swift */,
 				1890F0D7D95C8EDBEA94BBAE /* NancyApp.swift */,
 				E9585EBF36405FB03001E20E /* NancyAppStore.swift */,
+				7023948335D8C270E6ACA103 /* NancyDemoDataset.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -339,6 +348,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E83DE0CC6D5E31F2640AF507 /* AppRootView.swift in Sources */,
+				E28A9D51CD625D9978A5BF7A /* CloudSeaWeatherBackdrop.swift in Sources */,
 				8CDD22BB049708889A81FAC4 /* EventKitCalendarService.swift in Sources */,
 				923DC3E6FC28027DBB18F4BF /* GlassSurface.swift in Sources */,
 				34CE8E0BA6538FFC146492AB /* HealthKitService.swift in Sources */,
@@ -349,7 +359,9 @@
 				B968D89FE271CD96B82BB4E6 /* NancyAccessibility.swift in Sources */,
 				43D5891E16E8FCB9352C1D17 /* NancyApp.swift in Sources */,
 				B292F827CC8AD1E792EE5A8A /* NancyAppStore.swift in Sources */,
+				CFD4267126047C69E4FF0D5D /* NancyBottomMorphCapsule.swift in Sources */,
 				353091D2F7F4135586BFC899 /* NancyColor.swift in Sources */,
+				300E9C6F3B6B257722F83B85 /* NancyDemoDataset.swift in Sources */,
 				07FF243E987FB7107292CAA4 /* NancyLocalPersistence.swift in Sources */,
 				E8D1B4B6E066ADEA8CCA5AC8 /* NancyMotion.swift in Sources */,
 				E0516A2FEAB34EE7168FC8AD /* NancyTextReveal.swift in Sources */,

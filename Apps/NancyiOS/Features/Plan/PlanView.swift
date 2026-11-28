@@ -12,11 +12,11 @@ struct PlanView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("WEEKLY TIDE")
+                    Text("WEEKLY RHYTHM")
                         .font(NancyTypography.micro)
                         .tracking(2.0)
                         .foregroundStyle(NancyColor.iceSoft)
-                    Text("本周节奏")
+                    Text("本周安排")
                         .font(NancyTypography.editorialHero)
                         .foregroundStyle(NancyColor.textPrimary)
                         .shadow(color: NancyColor.canvas.opacity(0.7), radius: 12, y: 2)
@@ -30,8 +30,8 @@ struct PlanView: View {
                 commitmentsSection
                 calendarSection
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 118)
+            .padding(.horizontal, 18)
+            .padding(.bottom, 76)
         }
         .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)
@@ -176,7 +176,7 @@ struct PlanView: View {
             GlassSurface(cornerRadius: 20) {
                 VStack(alignment: .leading, spacing: 12) {
                     if store.profile.commitments.isEmpty {
-                        Text("在「问 Nancy」里随口说约了谁、哪天见，都会安静收在这里。")
+                        Text("拉起底部半抽屉随口说约了谁、哪天见，都会安静收在这里。")
                             .font(NancyTypography.micro)
                             .foregroundStyle(NancyColor.textSecondary)
                     } else {

@@ -38,8 +38,8 @@ struct MeView: View {
                 aiBrainSection
                 resetSection
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 118)
+            .padding(.horizontal, 18)
+            .padding(.bottom, 76)
         }
         .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)

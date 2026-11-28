@@ -93,35 +93,10 @@ struct MoonlightOceanBackdrop: View {
     }
 }
 
-/// Brushed lunar-titanium metallic NANCY wordmark.
+/// Mac-aligned Nancy wordmark alias preserved for Onboarding compatibility.
 struct MetallicNancyWordmark: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var shimmerPhase = false
-
     var body: some View {
-        Text("NANCY")
-            .font(NancyTypography.editorialWordmark)
-            .tracking(3.4)
-            .foregroundStyle(
-                LinearGradient(
-                    colors: [
-                        Color(red: 0.54, green: 0.66, blue: 0.74),
-                        Color(red: 0.88, green: 0.95, blue: 0.98),
-                        .white,
-                        Color(red: 0.62, green: 0.78, blue: 0.86),
-                        Color(red: 0.86, green: 0.94, blue: 0.98),
-                    ],
-                    startPoint: shimmerPhase ? .leading : .topLeading,
-                    endPoint: shimmerPhase ? .trailing : .bottomTrailing
-                )
-            )
-            .shadow(color: NancyColor.ice.opacity(0.20), radius: 8, y: 1)
-            .onAppear {
-                guard !reduceMotion else { return }
-                withAnimation(.easeInOut(duration: 5.5).repeatForever(autoreverses: true)) {
-                    shimmerPhase = true
-                }
-            }
+        NancyBrandWordmark(fontSize: 16, baseOpacity: 0.88)
     }
 }
 

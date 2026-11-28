@@ -12,10 +12,19 @@ enum MainTab: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .today: "今日"
-        case .plan: "节奏"
+        case .plan: "安排"
         case .me: "我的"
         }
     }
+}
+
+/// Four-phase continuous morph state for Nancy's centered bottom presence ring,
+/// inspired by macOS Nancy's single-surface transformation (`idle -> horizontal command -> upward answer -> upward drawer`).
+enum NancyCapsuleStage: String, Equatable, Sendable {
+    case idle
+    case command
+    case quickAnswer
+    case drawer
 }
 
 @MainActor
@@ -41,7 +50,14 @@ final class NancyAppStore {
 
     // UI & Interaction state
     var selectedTab: MainTab = .today
-    var isStewardPresented = false
+    var capsuleStage: NancyCapsuleStage = .idle
+    var isStewardPresented: Bool {
+        get { capsuleStage != .idle }
+        set { capsuleStage = newValue ? .command : .idle }
+    }
+    var weatherSceneOverride: NancyWeatherScene?
+    private(set) var isDemoMode = false
+    private var realStateBackup: NancyPersistedState?
     private(set) var activeWorkingProposalID: String?
     private(set) var deferredProposalIDs: Set<String> = []
     private(set) var isRefreshingBrief = false
@@ -101,9 +117,109 @@ final class NancyAppStore {
         )
 
         refreshPermissionStates()
+
+        #if DEBUG
+        applyDebugLaunchPreviewIfNeeded()
+        #endif
+    }
+
+    #if DEBUG
+    private func applyDebugLaunchPreviewIfNeeded() {
+        let args = ProcessInfo.processInfo.arguments
+        var requestedScene: NancyWeatherScene?
+        if let idx = args.firstIndex(of: "-nancyPreviewScene"),
+           idx + 1 < args.count,
+           let parsed = NancyWeatherScene(rawValue: args[idx + 1])
+        {
+            requestedScene = parsed
+            weatherSceneOverride = parsed
+        }
+        if args.contains("-nancyDemoOnboarded") {
+            enterDemoMode(scene: requestedScene)
+        }
+        if let cIdx = args.firstIndex(of: "-nancyPreviewCapsule"),
+           cIdx + 1 < args.count,
+           let stage = NancyCapsuleStage(rawValue: args[cIdx + 1])
+        {
+            capsuleStage = stage
+        } else if args.contains("-nancyPreviewSteward") {
+            capsuleStage = .drawer
+        }
+    }
+    #endif
+
+    // MARK: - Experience Demo Showcase Mode (Non-Destructive)
+
+    func enterDemoMode(scene: NancyWeatherScene? = nil) {
+        if !isDemoMode {
+            realStateBackup = NancyPersistedState(
+                profile: profile,
+                memories: memories,
+                receipts: receipts,
+                chatTurns: chatTurns,
+                cachedBrief: dailyBrief,
+                lastActiveAt: lastActiveAt,
+                lastEveningWrappedDayKey: lastEveningWrappedDayKey
+            )
+        }
+
+        let sample = NancyDemoDataset.makeSample(referenceDate: Date())
+        isDemoMode = true
+        profile = sample.profile
+        memories = sample.memories
+        calendarEvents = sample.calendarEvents
+        healthSnapshot = sample.healthSnapshot
+        weatherSnapshot = sample.weatherSnapshot
+        dailyBrief = sample.dailyBrief
+        chatTurns = sample.chatTurns
+        receipts = []
+        activeWorkingProposalID = nil
+        deferredProposalIDs = []
+        statusBanner = nil
+        weatherSceneOverride = scene ?? weatherSceneOverride ?? sample.defaultScene
+        calendarPermission = .authorized
+        healthPermission = .authorized
+        weatherPermission = .authorized
+    }
+
+    func exitDemoMode() {
+        guard isDemoMode else { return }
+        isDemoMode = false
+        weatherSceneOverride = nil
+        activeWorkingProposalID = nil
+        deferredProposalIDs = []
+        statusBanner = nil
+
+        let restored = realStateBackup ?? persistence.load()
+        realStateBackup = nil
+        profile = restored.profile
+        memories = restored.memories
+        receipts = restored.receipts
+        chatTurns = restored.chatTurns
+        dailyBrief = restored.cachedBrief
+        lastActiveAt = restored.lastActiveAt
+        lastEveningWrappedDayKey = restored.lastEveningWrappedDayKey
+        calendarEvents = []
+        healthSnapshot = nil
+        weatherSnapshot = nil
+        refreshPermissionStates()
     }
 
     // MARK: - Derived Editorial Metrics
+
+    var activeWeatherScene: NancyWeatherScene {
+        weatherSceneOverride ?? NancyWeatherScene.resolve(weather: weatherSnapshot, now: Date(), rolloverHour: 4)
+    }
+
+    var weatherPillLabel: String {
+        if let override = weatherSceneOverride {
+            return override.compactChipLabel
+        }
+        if let weather = weatherSnapshot {
+            return weather.compactChip
+        }
+        return activeWeatherScene.compactChipLabel
+    }
 
     var presenceState: PresenceState {
         if isRefreshingBrief || isSendingMessage || isWrappingEvening {
@@ -116,6 +232,9 @@ final class NancyAppStore {
     }
 
     var shouldShowEveningWrap: Bool {
+        if isDemoMode {
+            return false
+        }
         let now = Date()
         let todayKey = dayClock.dayKey(for: now)
         return dayClock.isEveningWindow(at: now) && lastEveningWrappedDayKey != todayKey
@@ -132,21 +251,24 @@ final class NancyAppStore {
         return formatter.string(from: Date())
     }
 
-    var tideMoodLabel: String {
+    var dayMoodLabel: String {
+        if isDemoMode {
+            return activeWorkingProposalID != nil ? "静谧推进中" : "状态饱满"
+        }
         let now = Date()
         if dayClock.isLateNight(at: now) {
-            return "夜潮退去 · 守候"
+            return "深夜 · 轻声收尾"
         }
         if dayClock.isEveningWindow(at: now) {
             return "晚间轻收尾"
         }
         if let sleep = healthSnapshot?.sleepDurationMinutes, sleep < 390 {
-            return "低潮期 · 轻节奏"
+            return "精力偏轻 · 调轻节奏"
         }
         if activeWorkingProposalID != nil {
             return "静谧推进中"
         }
-        return "平稳推进"
+        return "节奏平稳"
     }
 
     var sleepMetricValue: String {
@@ -225,6 +347,7 @@ final class NancyAppStore {
     // MARK: - Lifecycle
 
     func onAppAppear() async {
+        guard !isDemoMode else { return }
         refreshPermissionStates()
         guard profile.isOnboarded else { return }
 
@@ -442,6 +565,21 @@ final class NancyAppStore {
 
         defer { isSendingMessage = false }
 
+        // In Demo Mode without a live API key, respond naturally so the full
+        // command -> upward answer -> upward drawer morph is genuinely interactive!
+        if isDemoMode && !hasAPIKey {
+            try? await Task.sleep(for: .milliseconds(380))
+            let nancyTurn = makeDemoReply(for: text)
+            chatTurns.append(nancyTurn)
+            if let commitment = nancyTurn.capturedCommitment {
+                profile.commitments.insert(commitment, at: 0)
+            }
+            if let memoryText = nancyTurn.capturedMemory {
+                memories.insert(MemoryEntry(content: memoryText, category: .preference), at: 0)
+            }
+            return
+        }
+
         let context = buildContext()
         do {
             let reply = try await llmProvider.respondToMessage(
@@ -477,7 +615,7 @@ final class NancyAppStore {
         } catch {
             let fallbackText = hasAPIKey
                 ? "我这边刚断了一下线（\(error.localizedDescription)），网络稳一点再跟我说一次就好。"
-                : "还没有填入硅基流动 API Key，在底部「我的」里配好后，我就能直接听懂并帮你理进今天了。"
+                : "还没有填入硅基流动 API Key，在「我的」里配好后，我就能直接听懂并帮你理进今天了。"
             chatTurns.append(ChatTurn(role: .nancy, text: fallbackText))
             persist()
         }
@@ -526,6 +664,30 @@ final class NancyAppStore {
     }
 
     func executeProposal(_ proposal: ProposedCalendarAction) async {
+        if isDemoMode {
+            let demoEventID = "demo-written-\(proposal.id)"
+            let receipt = ActionReceipt(
+                proposalID: proposal.id,
+                externalEventID: demoEventID,
+                eventTitle: proposal.eventTitle,
+                startDate: proposal.startDate,
+                endDate: proposal.endDate
+            )
+            receipts.removeAll { $0.proposalID == proposal.id }
+            receipts.insert(receipt, at: 0)
+            calendarEvents.removeAll { $0.id == demoEventID }
+            calendarEvents.append(
+                CalendarEventSnapshot(
+                    id: demoEventID,
+                    title: proposal.eventTitle,
+                    startDate: proposal.startDate,
+                    endDate: proposal.endDate,
+                    calendarTitle: "Nancy 已护住"
+                )
+            )
+            return
+        }
+
         if calendarService.authorizationState() != .authorized {
             await connectCalendar()
             guard calendarService.authorizationState() == .authorized else {
@@ -562,6 +724,19 @@ final class NancyAppStore {
     func undoReceipt(_ receipt: ActionReceipt) async {
         guard receipt.status == .executed else { return }
         statusBanner = nil
+
+        if isDemoMode {
+            if activeWorkingProposalID == receipt.proposalID {
+                activeWorkingProposalID = nil
+            }
+            if let idx = receipts.firstIndex(where: { $0.id == receipt.id }) {
+                receipts[idx].status = .undone
+                receipts[idx].undoneAt = Date()
+            }
+            calendarEvents.removeAll { $0.id == receipt.externalEventID }
+            return
+        }
+
         do {
             try await calendarService.undo(receipt)
             notificationService.cancelReminder(for: receipt.proposalID)
@@ -686,7 +861,37 @@ final class NancyAppStore {
         statusBanner = nil
     }
 
+    private func makeDemoReply(for text: String) -> ChatTurn {
+        if text.contains("火锅") || text.contains("约") || text.contains("吃饭") {
+            let item = CommitmentItem(title: text, whenHint: "周三晚")
+            return ChatTurn(
+                role: .nancy,
+                text: "收到，已经替你放进约定里。周三白天我会提前帮你留出赴约前的空档，临近出发时轻声提醒你。",
+                capturedCommitment: item
+            )
+        }
+        if text.contains("累") || text.contains("不想练") || text.contains("休息") {
+            return ChatTurn(
+                role: .nancy,
+                text: "明白，今晚就安心歇着不硬撑训练了。你本周运动已经自动记上 3 次，节奏本来就很稳。",
+                capturedMemory: "疲惫的晚上优先留白休息，不勉强训练"
+            )
+        }
+        if text.contains("4 点") || text.contains("挪") {
+            return ChatTurn(
+                role: .nancy,
+                text: "好，我把下午的核心推进顺到 16:00–17:15，正好在 17:30 阵雨前收尾，不耽误傍晚出门。",
+                capturedMemory: "倾向把专注推进往下午稍晚微调"
+            )
+        }
+        return ChatTurn(
+            role: .nancy,
+            text: "收到，这件事我已经记下来放进今天的节奏里。有需要调整时间或提醒，随时再跟我说一句就好。"
+        )
+    }
+
     private func persist() {
+        guard !isDemoMode else { return }
         let snapshot = NancyPersistedState(
             profile: profile,
             memories: memories,

@@ -19,13 +19,15 @@ struct StewardDrawerView: View {
         VStack(spacing: 0) {
             // Drawer Header
             HStack(spacing: 10) {
-                PresenceOrb(state: store.presenceState, diameter: 16)
-                    .frame(width: 28, height: 28)
+                PresenceOrb(state: store.presenceState, diameter: 12, showsHitPadding: false)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Nancy · 随口聊聊")
-                        .font(NancyTypography.editorialSection)
-                        .foregroundStyle(NancyColor.textPrimary)
+                    HStack(spacing: 6) {
+                        NancyBrandWordmark(fontSize: 15, baseOpacity: 0.92)
+                        Text("· 随口聊聊")
+                            .font(NancyTypography.metadata)
+                            .foregroundStyle(NancyColor.iceSoft)
+                    }
                     Text("记约定、调日程，或告诉我今天的状态")
                         .font(NancyTypography.micro)
                         .foregroundStyle(NancyColor.textSecondary)
